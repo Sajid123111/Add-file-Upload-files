@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cosmic Planets Ultra Pro Max</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+body{
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+.stars{
+  position:fixed;inset:0;
+  background:url("https://i.imgur.com/7b1ZQ1C.png");
+  animation:stars 200s linear infinite;
+  z-index:-1;
+}
+@keyframes stars{
+  from{background-position:0 0;}
+  to{background-position:-10000px 5000px;}
+}
+header{text-align:center;padding:25px;}
+header h1{font-size:2.3rem;}
+button{
+  padding:8px 15px;border:none;border-radius:8px;
+  background:cyan;color:black;font-weight:bold;cursor:pointer;
+}
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;padding:25px;
+}
+.planet{
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;padding:20px;
+  text-align:center;cursor:pointer;
+  box-shadow:0 0 25px rgba(0,255,255,0.3);
+  transition:.4s;
+}
+.planet:hover{transform:scale(1.08);}
+.planet img{
+  width:120px;
+  animation:spin 15s linear infinite;
+}
+@keyframes spin{to{transform:rotateY(360deg);}}
+
+.panel{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.95);
+  display:none;padding:25px;overflow:auto;
+}
+.panel h2{margin-bottom:10px;}
+.panel ul{line-height:2;}
+input{
+  padding:8px;width:100%;
+  border-radius:8px;border:none;margin:10px 0;
+}
+.close{background:red;color:white;margin-bottom:15px;}
+.lang{position:fixed;top:15px;right:15px;}
+.result{color:cyan;font-size:1.2rem;}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="lang">
+<button onclick="toggleLang()">🌐 हिंदी / English</button>
+</div>
+
+<header>
+<h1 id="title">🌌 COSMIC PLANETS</h1>
+<p id="subtitle">Ultra Pro Max Space Encyclopedia</p>
+</header>
+
+<div class="container" id="planetBox"></div>
+
+<div class="panel" id="panel">
+<button class="close" onclick="closePanel()">❌ Close</button>
+<h2 id="pname"></h2>
+<ul id="pinfo"></ul>
+
+<hr><br>
+<h3 id="calcTitle">🔁 Earth Age → Planet Age</h3>
+<input type="number" id="age" placeholder="Enter your Earth age">
+<button onclick="calcAge()">Calculate</button>
+<p class="result" id="ageResult"></p>
+</div>
+
+<script>
+let lang="en";
+
+const planets=[
+{
+ name:{en:"Mercury",hi:"बुध"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg",
+ day:176, year:0.24
+},
+{
+ name:{en:"Venus",hi:"शुक्र"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg",
+ day:243, year:0.62
+},
+{
+ name:{en:"Earth",hi:"पृथ्वी"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg",
+ day:1, year:1
+},
+{
+ name:{en:"Mars",hi:"मंगल"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg",
+ day:1.03, year:1.88
+},
+{
+ name:{en:"Jupiter",hi:"बृहस्पति"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg",
+ day:0.41, year:11.86
+},
+{
+ name:{en:"Saturn",hi:"शनि"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg",
+ day:0.45, year:29.4
+},
+{
+ name:{en:"Uranus",hi:"अरुण"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg",
+ day:0.72, year:84
+},
+{
+ name:{en:"Neptune",hi:"वरुण"},
+ img:"https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg",
+ day:0.67, year:165
+}
+];
+
+let current;
+
+function loadPlanets(){
+  planetBox.innerHTML="";
+  planets.forEach((p,i)=>{
+    planetBox.innerHTML+=`
+    <div class="planet" onclick="openPlanet(${i})">
+      <img src="${p.img}">
+      <h3>${p.name[lang]}</h3>
+    </div>`;
+  });
+}
+loadPlanets();
+
+function openPlanet(i){
+ current=planets[i];
+ panel.style.display="block";
+ pname.innerText=current.name[lang];
+ pinfo.innerHTML=`
+ <li>🕒 1 Day = ${current.day} Earth Days</li>
+ <li>🗓 1 Year = ${current.year} Earth Years</li>`;
+}
+
+function closePanel(){panel.style.display="none";}
+
+function calcAge(){
+ let a=age.value;
+ if(!a)return;
+ let result=(a/current.year).toFixed(2);
+ ageResult.innerText=
+ lang=="en"?
+ `If you were born here, your age = ${result} years`
+ :
+ `अगर आप यहाँ पैदा होते, आपकी उम्र = ${result} साल`;
+}
+
+function toggleLang(){
+ lang=lang=="en"?"hi":"en";
+ title.innerText=lang=="en"?"🌌 COSMIC PLANETS":"🌌 कॉस्मिक ग्रह";
+ subtitle.innerText=lang=="en"?"Ultra Pro Max Space Encyclopedia":"अल्ट्रा प्रो मैक्स अंतरिक्ष ज्ञान";
+ loadPlanets();
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
